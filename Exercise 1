@@ -1,0 +1,26 @@
+START
+    // Declare variables and constants
+    CONSTANT Real TAX_RATE = 0.08
+    DECLARE Integer numItems
+    DECLARE Real pricePerItem
+    DECLARE Real subtotal
+    DECLARE Real salesTax
+    DECLARE Real total
+
+    // Prompt the user for input
+    DISPLAY "Enter the number of items purchased: "
+    INPUT numItems
+
+    DISPLAY "Enter the price per item: $"
+    INPUT pricePerItem
+
+    // Perform calculations
+    SET subtotal = numItems * pricePerItem
+    SET salesTax = subtotal * TAX_RATE
+    SET total = subtotal + salesTax
+
+    // Display results formatted as currency (2 decimal places)
+    DISPLAY "Subtotal: $" + FORMAT(subtotal, "0.00")
+    DISPLAY "Sales Tax (8%): $" + FORMAT(salesTax, "0.00")
+    DISPLAY "Total Cost: $" + FORMAT(total, "0.00")
+END
