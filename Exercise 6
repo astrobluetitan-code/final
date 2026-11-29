@@ -1,0 +1,52 @@
+START
+    // Declare constant for array size
+    CONSTANT Integer SIZE = 10
+
+    // Declare array and variables
+    DECLARE Real prices[SIZE]
+    DECLARE Integer index
+    DECLARE Real highest
+    DECLARE Real lowest
+    DECLARE Real total = 0.0
+    DECLARE Real average
+
+    // 1. Prompt the user to enter 10 prices
+    FOR index = 0 TO SIZE - 1
+        DISPLAY "Enter price for product " + (index + 1) + ": $"
+        INPUT prices[index]
+    END FOR
+
+    // 2. Initialize highest, lowest, and total using the first element
+    SET highest = prices[0]
+    SET lowest = prices[0]
+    SET total = prices[0]
+
+    // 3. Loop through the rest of the array to find highest, lowest, and sum
+    FOR index = 1 TO SIZE - 1
+        IF prices[index] > highest THEN
+            SET highest = prices[index]
+        END IF
+
+        IF prices[index] < lowest THEN
+            SET lowest = prices[index]
+        END IF
+
+        SET total = total + prices[index]
+    END FOR
+
+    // 4. Calculate the average price
+    SET average = total / SIZE
+
+    // 5. Display highest, lowest, and average prices
+    DISPLAY "Highest Price: $" + FORMAT(highest, "0.00")
+    DISPLAY "Lowest Price: $" + FORMAT(lowest, "0.00")
+    DISPLAY "Average Price: $" + FORMAT(average, "0.00")
+
+    // 6. Display all prices greater than the average
+    DISPLAY "Prices greater than the average:"
+    FOR index = 0 TO SIZE - 1
+        IF prices[index] > average THEN
+            DISPLAY "$" + FORMAT(prices[index], "0.00")
+        END IF
+    END FOR
+END
