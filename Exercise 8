@@ -1,0 +1,55 @@
+START
+    // Declare variables
+    DECLARE String phrase
+    DECLARE String cleanedPhrase = ""
+    DECLARE String reversedPhrase = ""
+    DECLARE Character currentChar
+    DECLARE Integer charCount = 0
+    DECLARE Integer wordCount = 0
+    DECLARE Integer index
+    DECLARE Boolean inWord = False
+
+    // 1. Prompt the user to enter a sentence or phrase
+    DISPLAY "Enter a sentence or phrase: "
+    INPUT phrase
+
+    // 2. Analyze characters, words, and build a cleaned string for the palindrome check
+    FOR index = 0 TO LENGTH(phrase) - 1
+        SET currentChar = phrase[index]
+
+        // Count non-space characters
+        IF currentChar != " " THEN
+            SET charCount = charCount + 1
+
+            // Track word transitions (entering a word after a space or at start)
+            IF NOT inWord THEN
+                SET wordCount = wordCount + 1
+                SET inWord = True
+            END IF
+        ELSE
+            // Reset flag when a space is encountered
+            SET inWord = False
+        END IF
+
+        // Keep only alphanumeric characters (ignoring spaces and punctuation) in lowercase
+        IF IS_LETTER_OR_DIGIT(currentChar) THEN
+            SET cleanedPhrase = cleanedPhrase + TO_LOWER(currentChar)
+        END IF
+    END FOR
+
+    // 3. Reverse the cleaned phrase to test for a palindrome
+    FOR index = LENGTH(cleanedPhrase) - 1 DOWNTO 0
+        SET reversedPhrase = reversedPhrase + cleanedPhrase[index]
+    END FOR
+
+    // 4. Display character and word counts
+    DISPLAY "Character count (excluding spaces): " + charCount
+    DISPLAY "Word count: " + wordCount
+
+    // 5. Determine and display whether the phrase is a palindrome
+    IF (LENGTH(cleanedPhrase) > 0) AND (cleanedPhrase == reversedPhrase) THEN
+        DISPLAY "Is it a palindrome? Yes"
+    ELSE
+        DISPLAY "Is it a palindrome? No"
+    END IF
+END
