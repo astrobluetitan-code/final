@@ -1,0 +1,32 @@
+START
+    // Declare constants and variables
+    CONSTANT Real MIN_GPA = 3.5
+    CONSTANT Integer MIN_SAT = 1200
+    CONSTANT Integer MIN_ACT = 25
+
+    DECLARE Real gpa
+    DECLARE Integer satScore
+    DECLARE Integer actScore
+
+    // Prompt the user for inputs
+    DISPLAY "Enter your GPA: "
+    INPUT gpa
+
+    DISPLAY "Enter your SAT score (enter 0 if you did not take the SAT): "
+    INPUT satScore
+
+    DISPLAY "Enter your ACT score (enter 0 if you did not take the ACT): "
+    INPUT actScore
+
+    // Display the entered scores
+    DISPLAY "Entered GPA: " + gpa
+    DISPLAY "Entered SAT Score: " + satScore
+    DISPLAY "Entered ACT Score: " + actScore
+
+    // Determine eligibility using decision structures and Boolean logic
+    IF (gpa >= MIN_GPA) AND (satScore >= MIN_SAT OR actScore >= MIN_ACT) THEN
+        DISPLAY "Congratulations! You qualify for the scholarship."
+    ELSE
+        DISPLAY "Sorry, you do not qualify for the scholarship."
+    END IF
+END
