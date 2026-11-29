@@ -1,0 +1,75 @@
+// ==========================================
+// Class Definition: InventoryItem
+// ==========================================
+Class InventoryItem
+    // Private Attributes
+    Private String itemName
+    Private Integer quantity
+    Private Real price
+
+    // Constructor
+    Public Module InventoryItem(String name, Integer qty, Real unitPrice)
+        Set itemName = name
+        Set quantity = qty
+        Set price = unitPrice
+    End Module
+
+    // Accessor Methods (Getters)
+    Public Function String getItemName()
+        Return itemName
+    End Function
+
+    Public Function Integer getQuantity()
+        Return quantity
+    End Function
+
+    Public Function Real getPrice()
+        Return price
+    End Function
+
+    // Mutator Method (Setter) for quantity
+    Public Module setQuantity(Integer newQty)
+        If newQty >= 0 Then
+            Set quantity = newQty
+        Else
+            Display "Error: Quantity cannot be negative."
+        End If
+    End Module
+
+    // Method to calculate total inventory value
+    Public Function Real calculateValue()
+        Return quantity * price
+    End Function
+
+    // Method to display item details and calculated value
+    Public Module displayItem()
+        Display "Item Name: " + itemName
+        Display "Quantity: " + quantity
+        Display "Unit Price: $" + Format(price, "0.00")
+        Display "Total Value: $" + Format(calculateValue(), "0.00")
+        Display "----------------------------------"
+    End Module
+End Class
+
+// ==========================================
+// Main Program
+// ==========================================
+Module main()
+    // Declare two InventoryItem object variables
+    Declare InventoryItem item1
+    Declare InventoryItem item2
+
+    // Instantiate the two objects with sample data
+    Set item1 = New InventoryItem("Wireless Mouse", 25, 19.99)
+    Set item2 = New InventoryItem("Mechanical Keyboard", 12, 74.50)
+
+    // Display initial details for both items
+    Display "=== Initial Inventory ==="
+    Call item1.displayItem()
+    Call item2.displayItem()
+
+    // Update the quantity of the first item and display it again
+    Display "=== Updating Quantity for " + item1.getItemName() + " ==="
+    Call item1.setQuantity(40)
+    Call item1.displayItem()
+End Module
