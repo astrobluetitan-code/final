@@ -1,0 +1,38 @@
+START
+    // Declare constants and variables
+    CONSTANT Real HIGH_SCORE_THRESHOLD = 90.0
+
+    DECLARE Integer numStudents
+    DECLARE Integer counter
+    DECLARE Real score
+    DECLARE Real totalScore = 0.0
+    DECLARE Real averageScore
+    DECLARE Integer highScoreCount = 0
+
+    // Prompt the user for the number of students
+    DISPLAY "Enter the number of students in the class: "
+    INPUT numStudents
+
+    // Loop through each student to gather scores
+    FOR counter = 1 TO numStudents
+        DISPLAY "Enter score for student " + counter + " (0-100): "
+        INPUT score
+
+        // Accumulate the total score
+        SET totalScore = totalScore + score
+
+        // Check if the score is 90 or above
+        IF score >= HIGH_SCORE_THRESHOLD THEN
+            SET highScoreCount = highScoreCount + 1
+        END IF
+    END FOR
+
+    // Calculate the average score (guarding against division by zero)
+    IF numStudents > 0 THEN
+        SET averageScore = totalScore / numStudents
+        DISPLAY "Class Average Score: " + FORMAT(averageScore, "0.00")
+        DISPLAY "Number of students who scored 90 or above: " + highScoreCount
+    ELSE
+        DISPLAY "No students entered. Cannot calculate an average."
+    END IF
+END
