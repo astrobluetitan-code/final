@@ -1,0 +1,57 @@
+// Main module to control program flow
+Module main()
+    // Declare local variables
+    Declare Real loanAmount
+    Declare Real annualRate
+    Declare Integer years
+    Declare Real monthlyPayment
+
+    // 1. Get input from the user (passing variables by reference)
+    Call getLoanDetails(loanAmount, annualRate, years)
+
+    // 2. Calculate the monthly payment using a function
+    Set monthlyPayment = calculateMonthlyPayment(loanAmount, annualRate, years)
+
+    // 3. Display the formatted result
+    Call displayPayment(monthlyPayment)
+End Module
+
+// Module to prompt user for loan inputs
+Module getLoanDetails(Real Ref amount, Real Ref rate, Integer Ref termYears)
+    Display "Enter the total loan amount: $"
+    Input amount
+
+    Display "Enter the annual interest rate (as a percent, e.g., 5.5): "
+    Input rate
+
+    Display "Enter the number of years for the loan: "
+    Input termYears
+End Module
+
+// Function to calculate and return the monthly loan payment
+Function Real calculateMonthlyPayment(Real principal, Real annualPercentRate, Integer numYears)
+    Declare Real monthlyRate
+    Declare Integer totalPayments
+    Declare Real payment
+
+    // Convert annual percentage rate to a monthly decimal rate
+    Set monthlyRate = (annualPercentRate / 100.0) / 12.0
+
+    // Calculate total number of monthly payments
+    Set totalPayments = numYears * 12
+
+    // Standard amortization formula: M = P * [ r(1 + r)^n ] / [ (1 + r)^n - 1 ]
+    // Guard against 0% interest loans
+    If monthlyRate == 0 Then
+        Set payment = principal / totalPayments
+    Else
+        Set payment = principal * (monthlyRate * (1 + monthlyRate) ^ totalPayments) / (((1 + monthlyRate) ^ totalPayments) - 1)
+    End If
+
+    Return payment
+End Function
+
+// Module to display the monthly payment formatted as currency
+Module displayPayment(Real paymentAmount)
+    Display "Your estimated monthly payment is: $" + Format(paymentAmount, "0.00")
+End Module
