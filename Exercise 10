@@ -1,0 +1,94 @@
+// ==========================================
+// Main Program
+// ==========================================
+Module main()
+    // Declare constants and variables
+    CONSTANT Integer EXIT_CHOICE = 4
+    DECLARE Integer choice = 0
+    DECLARE Real area
+
+    // Loop until the user chooses to exit
+    WHILE choice != EXIT_CHOICE
+        // Display the menu options
+        Call displayMenu()
+
+        // Get and validate the user's menu choice
+        DISPLAY "Enter your choice (1-4): "
+        INPUT choice
+
+        WHILE (choice < 1) OR (choice > 4)
+            DISPLAY "Invalid selection. Please enter a number between 1 and 4: "
+            INPUT choice
+        END WHILE
+
+        // Process the valid menu selection
+        SELECT CASE choice
+            CASE 1:
+                SET area = calculateCircleArea()
+                DISPLAY "The area of the circle is: " + FORMAT(area, "0.00")
+            CASE 2:
+                SET area = calculateRectangleArea()
+                DISPLAY "The area of the rectangle is: " + FORMAT(area, "0.00")
+            CASE 3:
+                SET area = calculateTriangleArea()
+                DISPLAY "The area of the triangle is: " + FORMAT(area, "0.00")
+            CASE 4:
+                DISPLAY "Exiting program. Goodbye!"
+        END SELECT
+        
+        DISPLAY "" // Blank line for readability
+    END WHILE
+End Module
+
+// ==========================================
+// Helper Modules and Functions
+// ==========================================
+
+// Module to display the menu
+Module displayMenu()
+    DISPLAY "=== Shape Area Calculator ==="
+    DISPLAY "1. Calculate the area of a circle"
+    DISPLAY "2. Calculate the area of a rectangle"
+    DISPLAY "3. Calculate the area of a triangle"
+    DISPLAY "4. Exit the program"
+    DISPLAY "============================="
+End Module
+
+// Function to prompt for radius and return circle area
+Function Real calculateCircleArea()
+    CONSTANT Real PI = 3.14159
+    DECLARE Real radius
+
+    DISPLAY "Enter the radius of the circle: "
+    INPUT radius
+
+    Return PI * (radius ^ 2)
+End Function
+
+// Function to prompt for length and width and return rectangle area
+Function Real calculateRectangleArea()
+    DECLARE Real length
+    DECLARE Real width
+
+    DISPLAY "Enter the length of the rectangle: "
+    INPUT length
+
+    DISPLAY "Enter the width of the rectangle: "
+    INPUT width
+
+    Return length * width
+End Function
+
+// Function to prompt for base and height and return triangle area
+Function Real calculateTriangleArea()
+    DECLARE Real base
+    DECLARE Real height
+
+    DISPLAY "Enter the base of the triangle: "
+    INPUT base
+
+    DISPLAY "Enter the height of the triangle: "
+    INPUT height
+
+    Return 0.5 * base * height
+End Function
