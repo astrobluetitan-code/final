@@ -1,0 +1,42 @@
+START
+    // Declare constants and variables
+    CONSTANT String INPUT_FILE = "classlist.txt"
+    CONSTANT String OUTPUT_FILE = "roster.txt"
+    
+    DECLARE File inputData
+    DECLARE File outputData
+    DECLARE String currentName
+    DECLARE Integer studentCount = 0
+
+    // 1. Open the existing input file for reading
+    OPEN inputData FOR READING FROM INPUT_FILE
+
+    // 2. Open the new output file for writing
+    OPEN outputData FOR WRITING TO OUTPUT_FILE
+
+    // 3. Write the header line to the new file
+    WRITE outputData, "Class Roster"
+    WRITE outputData, "-----------------------------"
+
+    // 4. Read through the input file sequentially until the end of the file
+    WHILE NOT EOF(inputData)
+        READ inputData, currentName
+        
+        // Ensure we don't process a blank trailing line at the end of the file
+        IF currentName != "" THEN
+            // Increment the student counter
+            SET studentCount = studentCount + 1
+
+            // Convert the student name to uppercase and write it to the output file
+            WRITE outputData, TO_UPPER(currentName)
+        END IF
+    END WHILE
+
+    // 5. Close both files to save changes and free resources
+    CLOSE inputData
+    CLOSE outputData
+
+    // 6. Display the total number of students to the screen
+    DISPLAY "Total number of students processed: " + studentCount
+    DISPLAY "The roster has been successfully written to " + OUTPUT_FILE
+END
