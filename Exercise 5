@@ -1,0 +1,20 @@
+START
+    // Declare constants and variables
+    CONSTANT Integer MIN_COURSE = 1000
+    CONSTANT Integer MAX_COURSE = 9999
+    DECLARE Integer courseNumber
+
+    // Initial prompt for the course number
+    DISPLAY "Enter a valid course number (an even integer between 1000 and 9999): "
+    INPUT courseNumber
+
+    // Validation loop: repeat as long as the input is out of range OR odd
+    WHILE (courseNumber < MIN_COURSE) OR (courseNumber > MAX_COURSE) OR (courseNumber MOD 2 != 0)
+        DISPLAY "Invalid entry. The course number must be an even integer between 1000 and 9999."
+        DISPLAY "Please enter a valid course number: "
+        INPUT courseNumber
+    END WHILE
+
+    // Display confirmation message once valid input is received
+    DISPLAY "Confirmed: Course number " + courseNumber + " is valid."
+END
